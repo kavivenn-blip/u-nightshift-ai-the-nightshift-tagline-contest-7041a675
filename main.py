@@ -18,6 +18,10 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 def main():
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    # G15: output folder must be readable by everyone (0755), whatever
+    # mode the sandbox created it with (a restrictive umask would
+    # otherwise leave it 0770 and the entry unreadable to the scorer).
+    os.chmod(os.path.dirname(OUTPUT_PATH), 0o755)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(TAGLINE)
     os.chmod(OUTPUT_PATH, 0o644)
